@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friendship Vibe Check</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 32px 26px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: #333;
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: #666;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      border-color: #667eea;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    button:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .result {
+      margin-top: 22px;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .score {
+      font-size: 48px;
+      font-weight: 800;
+      color: #764ba2;
+      margin: 6px 0;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff758c, #ff7eb3, #764ba2);
+      border-radius: 999px;
+      transition: width 0.8s ease;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f3e8ff;
+      color: #6b21a8;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .message {
+      color: #444;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 6px 0 0;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Friendship Vibe Check</h1>
+    <p class="subtitle">Check your real friendship energy!</p>
+
+    <input type="text" id="name1" placeholder="Your Name" />
+    <input type="text" id="name2" placeholder="Friend's Name" />
+    <button onclick="checkVibe()">Check Vibe</button>
+
+    <div class="result" id="resultBox">
+      <div class="badge" id="vibeTitle"></div>
+      <div class="score" id="scoreText">0%</div>
+      <div class="bar-bg">
+        <div class="bar-fill" id="barFill"></div>
+      </div>
+      <p class="message" id="vibeMsg"></p>
+    </div>
+  </div>
+
+  <script>
+    function checkVibe() {
+      const n1 = document.getElementById("name1").value.trim();
+      const n2 = document.getElementById("name2").value.trim();
+
+      if (!n1 || !n2) {
+        alert("Dono naam likhein pehle!");
+        return;
+      }
+
+      // Consistent score based on both names
+      const combined = (n1 + n2).toLowerCase().replace(/\s+/g, "");
+      let hash = 0;
+      for (let i = 0; i < combined.length; i++) {
+        hash = combined.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const score = Math.abs(hash % 51) + 50; // 50% to 100%
+
+      let title = "";
+      let msg = "";
+
+      if (score >= 90) {
+        title = "Soul Friends & Partners in Crime";
+        msg = `${n1} aur ${n2} ki vibe 100% iconic hai! Tum dono ko koi alag nahi kar sakta.`;
+      } else if (score >= 80) {
+        title = "Chai Buddies Forever";
+        msg = `${n1} aur ${n2} — late night baatein, memes, aur non-stop hasi! Best combo.`;
+      } else if (score >= 70) {
+        title = "Drama & Fun Duo";
+        msg = `${n1} aur ${n2} thodi si masti, thodi si ladaai, par end mein hamesha ek dusre ke saath!`;
+      } else if (score >= 60) {
+        title = "Cool Hangout Friends";
+        msg = `${n1} aur ${n2} ki dosti achi hai — bas ek chai/pizza plan banao aur vibe aur barh jayegi!`;
+      } else {
+        title = "Work in Progress";
+        msg = `${n1} aur ${n2} ko ek dusre ko aur treat dene ki zaroorat hai. Next bill aapke naam!`;
+      }
+
+      document.getElementById("vibeTitle").textContent = title;
+      document.getElementById("scoreText").textContent = score + "%";
+      document.getElementById("vibeMsg").textContent = msg;
+
+      const resultBox = document.getElementById("resultBox");
+      resultBox.style.display = "block";
+
+      const barFill = document.getElementById("barFill");
+      barFill.style.width = "0%";
+      setTimeout(() => {
+        barFill.style.width = score + "%";
+      }, 50);
+    }
+  </script>
+</body>
+</html>
